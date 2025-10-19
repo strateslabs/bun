@@ -1,6 +1,6 @@
 defmodule Bun do
   # https://github.com/oven-sh/bun/releases
-  @latest_version "1.2.2"
+  @latest_version "1.3.0"
   @min_windows_version "1.1.0"
 
   @moduledoc """
@@ -183,7 +183,7 @@ defmodule Bun do
     raise "no arguments passed to bun"
   end
 
-  # `bun` subcommands can keep running as a zombie process even after closing the parent 
+  # `bun` subcommands can keep running as a zombie process even after closing the parent
   # Elixir process. The wrapper script monitors stdin to ensure that the bun process is closed.
   # Applied to "build" as well as "x" subcommands.
   defp run_bun_command([wrapped_subcommand | _] = args, opts)
