@@ -211,6 +211,48 @@ defmodule Bun do
     run(profile, args)
   end
 
+  @doc """
+  Starts a pool of bun workers for executing JavaScript modules.
+
+  See `Bun.Supervisor.start_link/1` for available options.
+
+  ## Example
+
+      {:ok, _pid} = Bun.start_link()
+      {:ok, result} = Bun.call("myModule.js", ["arg1", "arg2"])
+  """
+  defdelegate start_link(opts \\ []), to: Bun.Supervisor
+
+  @doc """
+  Stops the bun worker pool.
+
+  See `Bun.Supervisor.stop/1` for details.
+  """
+  defdelegate stop(), to: Bun.Supervisor
+
+  @doc """
+  Calls a JavaScript module with the given arguments using the worker pool.
+
+  See `Bun.Supervisor.call/3` for details on arguments and options.
+
+  ## Example
+
+      {:ok, result} = Bun.call("myModule.js", ["arg1", "arg2"])
+      {:ok, result} = Bun.call("myModule.js", [], timeout: 10_000)
+  """
+  defdelegate call(module, args \\ [], opts \\ []), to: Bun.Supervisor
+
+  @doc """
+  Calls a JavaScript module and raises on error.
+
+  See `Bun.Supervisor.call!/3` for details on arguments and options.
+
+  ## Example
+
+      result = Bun.call!("myModule.js", ["arg1"])
+  """
+  defdelegate call!(module, args \\ [], opts \\ []), to: Bun.Supervisor
+
   def install do
     zip =
       fetch_body!(
